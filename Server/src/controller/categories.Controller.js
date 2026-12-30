@@ -85,7 +85,7 @@ export const getCategoryByName = async (req, res) => {
         if (!name) {
             return res.status(400).json({ message: "pleaes enter a name" })
         }
-        const category = await Category.find({ name })
+        const category = await Category.findOne({ name })
         if (!category) {
             return res.status(404).json({ message: "item with this name is not found" })
         }
