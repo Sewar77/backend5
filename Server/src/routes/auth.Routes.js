@@ -1,11 +1,9 @@
-// the routes
-//define routes
-//link routes with controller
 import express from "express";
-import { createUser } from "../controller/auth.Controller.js";
+import { createUser, login } from "../controller/auth.Controller.js";
 
 const router = express.Router();
 
 router.post("/auth/register", createUser);
+router.post("/auth/login", login);
 
 export default router;

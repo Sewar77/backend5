@@ -5,6 +5,8 @@ import cors from "cors"
 import { connectDB } from "./src/config/db.js"
 import categoryRoutes from "./src/routes/categories.Routes.js"
 import bodyParser from "body-parser"
+import authRoutes from "./src/routes/auth.Routes.js"
+import userRoutes from "./src/routes/users.Routes.js"
 import productsRoutes from "./src/routes/products.Routes.js"
 import authRoutes from "./src/routes/auth.Routes.js"
 import userRoutes from "./src/routes/user.Routes.js"
@@ -37,8 +39,10 @@ app.get('/health', (req, res) => {
 // api use
 app.use('/api', categoryRoutes)
 app.use('/api', productsRoutes)
-app.use('/api', userRoutes)
 app.use('/api', authRoutes)
+app.use('/api', userRoutes)
+
+
 // localhost:3000/api
 const port = process.env.PORT // read from env file
 //start server

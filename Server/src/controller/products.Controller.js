@@ -50,7 +50,7 @@ export const createProduct = async (req, res) => {
 
 export const getAllProducts = async (req, res) => {
     try {
-        const products = await Products.find();
+        const products = await Products.find().populate("cat", "name description")
         if (products.length === 0) {
             return res.status(200).json({ message: "no products yet", products: [] });
         }
@@ -66,7 +66,7 @@ export const getProductById = async (req, res) => {
         if (!id) {
             return res.status(400).json({ message: "no id provided" });
         }
-        const product = await Products.findById(id);
+        const product = await Products.findById(id).populate("cat", "name description");
         if (!product) {
             return res
                 .status(404)
